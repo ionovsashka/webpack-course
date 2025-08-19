@@ -1,0 +1,16 @@
+Для перехода webpack.config.js на ts прошлись по шагам в https://webpack.js.org/configuration/configuration-languages/
+
+При ошибке, которая описана в тексте
+"Note that you'll also need to check your tsconfig.json file. If the module in compilerOptions in tsconfig.json is commonjs, the setting is complete, else webpack will fail with an error. This occurs because ts-node does not support any module syntax other than commonjs."
+
+Выбрали второй вариант
+
+1) Добавили в tsconfig.json
+
+"ts-node": {
+    "compilerOptions": {
+      "module": "CommonJS"
+    }
+  }
+
+2) В compilerOptions заменили module с es6 на ESNext

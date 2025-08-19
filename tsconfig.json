@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    "outDir": "./dist/",
+    "noImplicitAny": true,
+    "module": "ESNext",
+    "target": "es5",
+    /*
+      Изначально был react, но поменяли на react-jsx,
+      чтобы не требовало в index.tsx import React from "react";
+    */
+    "jsx": "react-jsx",
+    "allowJs": true,
+    "moduleResolution": "node",
+    /*
+      Позволяет TypeScript имитировать поведение default-экспортов для модулей, которые их не содержат.
+      Это полезно при работе с устаревшими библиотеками или модулями, не соответствующими стандарту ES Modules.
+      Вместо такого импорта
+      import * as React from 'react';
+      можно писать такой
+      import React from 'react';
+    */
+    "allowSyntheticDefaultImports": true,
+    // esModuleInterop позволяет работать с пакетами, которые используют
+    // common js как с обычными пакетами с помощью import (require() module.export) = common js
+    // import Moment from 'moment';
+    // без флага esModuleInterop результат undefined
+    // console.log(Moment);
+    // c флагом результат [object Object]
+    // console.log(Moment);
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      /*
+        Все учаски пути, которые начинаются с @ заменяем
+        на ./src/...
+      */
+      "@/*": ["./src/*"]
+    }
+  },
+  "ts-node": {
+    "compilerOptions": {
+      "module": "CommonJS"
+    }
+  }
+}
